@@ -1,0 +1,83 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIELD Defense Snapshot Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: linear-gradient(135deg, #0f1f2b, #1d3b36);
+      color: #e9f0f2;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .title {
+      font-size: 34px;
+      margin: 0;
+    }
+    .subtitle {
+      color: #b6c7cc;
+      margin-top: 8px;
+    }
+    .grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 14px;
+      min-height: 180px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .shot {
+      margin-top: 20px;
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(0,0,0,0.2);
+    }
+    a { color: #9ee8cb; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1 class="title">SHIELD Defense Snapshot Page</h1>
+    <p class="subtitle">For presentation capture: architecture, capabilities, test outcomes, and demo flow.</p>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Architecture Overview</h3>
+        <p>Static engine + runtime log analyzer + policy simulation engine + report export service.</p>
+      </article>
+      <article class="card">
+        <h3>Key Capabilities</h3>
+        <p>APK upload scan, ADB auto collection, policy simulation apply, and PDF/DOCX export.</p>
+      </article>
+      <article class="card">
+        <h3>Validation Status</h3>
+        <p>Local tests pass and the workflow is validated across scan, policy, export, and API flow.</p>
+      </article>
+    </section>
+
+    <section class="shot">
+      <h2>Suggested Screenshot Set</h2>
+      <p>1. Home dashboard  2. ADB auto-collect result  3. Policy apply result  4. Exported report list</p>
+      <p><a href="/" target="_blank" rel="noreferrer">Back to Main Console</a></p>
+    </section>
+  </div>
+</body>
+</html>

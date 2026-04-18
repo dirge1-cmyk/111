@@ -1,0 +1,132 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIELD Android Security Scanner</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>SHIELD Android Security Scanner</h1>
+      <p>Static Detection + Runtime Analysis + Policy Simulation + Report Export</p>
+      <a class="defense-link" href="/defense" target="_blank" rel="noreferrer">Open Defense Snapshot Page</a>
+    </header>
+
+    <section class="card">
+      <h2>1) APK Static Scan</h2>
+      <form id="scan-form">
+        <input id="apk-file" type="file" accept=".apk" required />
+        <button id="submit-btn" type="submit">Run Scan</button>
+      </form>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>2) Runtime Log Analysis (Manual Paste)</h2>
+      <textarea id="runtime-log" rows="6" placeholder="Paste logcat snippet"></textarea>
+      <div class="actions">
+        <button id="runtime-btn" type="button">Analyze Logs</button>
+      </div>
+      <p id="runtime-status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>3) ADB Auto Collect and Analyze</h2>
+      <div class="grid-3">
+        <label>Package Name (Optional)<input id="adb-package" type="text" placeholder="com.example.app" /></label>
+        <label>Line Count<input id="adb-lines" type="number" value="200" min="20" max="2000" /></label>
+        <label>ADB Path<input id="adb-path" type="text" value="adb" /></label>
+      </div>
+      <div class="actions">
+        <button id="adb-btn" type="button">Run ADB Collect + Analyze</button>
+      </div>
+      <p id="adb-status" class="status"></p>
+    </section>
+
+    <section id="result" class="card hidden">
+      <h2>4) Static Scan Result</h2>
+      <div class="kpis">
+        <div><span>Risk Level</span><strong id="risk-level">-</strong></div>
+        <div><span>Risk Score</span><strong id="risk-score">-</strong></div>
+        <div><span>Total Findings</span><strong id="total-findings">-</strong></div>
+      </div>
+
+      <div class="bars">
+        <div class="bar-row"><label>High</label><div class="bar"><i id="bar-high"></i></div><span id="count-high">0</span></div>
+        <div class="bar-row"><label>Medium</label><div class="bar"><i id="bar-medium"></i></div><span id="count-medium">0</span></div>
+        <div class="bar-row"><label>Low</label><div class="bar"><i id="bar-low"></i></div><span id="count-low">0</span></div>
+      </div>
+
+      <h3>Static Findings</h3>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Severity</th><th>Title</th><th>Evidence</th><th>Recommendation</th></tr>
+        </thead>
+        <tbody id="findings-body"></tbody>
+      </table>
+    </section>
+
+    <section id="runtime-result" class="card hidden">
+      <h2>5) Runtime Analysis Result</h2>
+      <div class="kpis">
+        <div><span>Risk Level</span><strong id="runtime-risk-level">-</strong></div>
+        <div><span>Risk Score</span><strong id="runtime-risk-score">-</strong></div>
+        <div><span>Total Findings</span><strong id="runtime-total-findings">-</strong></div>
+      </div>
+
+      <h3>Runtime Findings</h3>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Severity</th><th>Title</th><th>Evidence</th><th>Recommendation</th></tr>
+        </thead>
+        <tbody id="runtime-findings-body"></tbody>
+      </table>
+    </section>
+
+    <section id="policy-result" class="card hidden">
+      <h2>6) Router Policy Simulation</h2>
+      <div class="kpis one-col">
+        <div><span>Policy Level</span><strong id="policy-level">-</strong></div>
+      </div>
+      <ul id="router-actions"></ul>
+      <p id="policy-notes" class="hint"></p>
+
+      <div class="grid-3">
+        <label>Apply Mode
+          <select id="router-mode" disabled>
+            <option value="mock">mock (campus/hotspot simulation)</option>
+          </select>
+        </label>
+        <label>Dry Run
+          <select id="router-dry-run" disabled>
+            <option value="true">true</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint">Simulation-only mode is enforced in the current environment.</p>
+      <label>Connection Config JSON (Optional)
+        <textarea id="router-config" rows="4" placeholder='{"host":"192.168.1.1","port":1883,"topic":"shield/router/policy"}'></textarea>
+      </label>
+      <div class="actions">
+        <button id="router-apply-btn" type="button">Apply Policy (Simulation)</button>
+      </div>
+      <p id="router-apply-status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>7) Report Export</h2>
+      <div class="actions">
+        <button id="export-md-btn" type="button">Generate Markdown Preview</button>
+        <button id="export-pdf-btn" type="button">Export PDF</button>
+        <button id="export-docx-btn" type="button">Export DOCX</button>
+      </div>
+      <ul id="export-files"></ul>
+      <pre id="markdown-preview" class="preview"></pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
